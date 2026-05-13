@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎂 Happy Birthday My Love 🎂</title>
+    <link href="https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Itim&family=Mali:wght@400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe0f0 25%, #ffd6e7 50%, #e8d5f5 75%, #d5e8f5 100%);
+            font-family: 'Itim', cursive;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ประกายดาวตก */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 20px;
+            animation: sparkle-fall 3s linear forwards;
+            z-index: 1000;
+        }
+
+        @keyframes sparkle-fall {
+            0% { opacity: 1; transform: translateY(-20px) rotate(0deg) scale(1); }
+            100% { opacity: 0; transform: translateY(100vh) rotate(360deg) scale(0); }
+        }
+
+        /* ฟองสบู่ / หัวใจลอย */
+        .floating-heart {
+            position: fixed;
+            pointer-events: none;
+            font-size: 24px;
+            animation: float-up 6s ease-in forwards;
+            z-index: 1;
+            opacity: 0.7;
+        }
+
+        @keyframes float-up {
+            0% { opacity: 0; transform: translateY(100vh) scale(0.5) rotate(0deg); }
+            10% { opacity: 0.7; }
+            90% { opacity: 0.5; }
+            100% { opacity: 0; transform: translateY(-10vh) scale(1.2) rotate(20deg); }
+        }
+
+        /* ===== LANDING PAGE ===== */
+        .landing {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .landing .cake-icon {
+            font-size: 100px;
+            animation: bounce 1.5s ease-in-out infinite;
+            filter: drop-shadow(0 10px 20px rgba(255,105,180,0.3));
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .landing h1 {
+            font-family: 'Mali', cursive;
+            font-size: 2.8rem;
+            color: #d63384;
+            margin: 20px 0 10px;
+            text-shadow: 2px 2px 4px rgba(214,51,132,0.2);
+        }
+
+        .landing .subtitle {
+            font-size: 1.3rem;
+            color: #c2185b;
+            margin-bottom: 40px;
+        }
+
+        .btn-music {
+            background: linear-gradient(135deg, #ff6b9d, #c44569);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            font-family: 'Itim', cursive;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255,107,157,0.4);
+            transition: all 0.3s ease;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-music::before {
+            content: '🎵 ';
+        }
+
+        .btn-music.playing::before {
+            content: '⏸ ';
+        }
+
+        .btn-music:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 12px 35px rgba(255,107,157,0.5);
+        }
+
+        .btn-music:active {
+            transform: translateY(0) scale(0.98);
+        }
+
+        /* ===== GALLERY ===== */
+        .gallery-section {
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .gallery-title {
+            font-family: 'Mali', cursive;
+            font-size: 1.8rem;
+            color: #d63384;
+            margin: 30px 0 20px;
+        }
+
+        .gallery-title::before { content: '📸 '; }
+        .gallery-title::after { content: ' 📸'; }
+
+        .gallery {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 20px;
+        }
+
+        .photo-frame {
+            background: white;
+            padding: 10px;
+            border-radius: 20px;
+            box-shadow: 0 8px 30px rgba(214,51,132,0.15);
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .photo-frame::before {
+            content: '🧡';
+            position: absolute;
+            top: -10px;
+            right: -10px;
+            font-size: 24px;
+            animation: pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 15px 40px rgba(214,51,132,0.25);
+        }
+
+        .photo-frame img {
+            width: 280px;
+            height: 350px;
+            object-fit: cover;
+            border-radius: 15px;
+            display: block;
+        }
+
+        .photo-frame.center img {
+            width: 320px;
+            height: 400px;
+        }
+
+        .photo-frame p {
+            margin-top: 8px;
+            color: #c2185b;
+            font-size: 1.1rem;
+            font-family: 'Itim', cursive;
+        }
+
+        /* ===== HEART BUTTON ===== */
+        .heart-btn-container {
+            text-align: center;
+            padding: 30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-heart {
+            background: linear-gradient(135deg, #ff85a2, #ff5e78);
+            color: white;
+            border: none;
+            padding: 20px 50px;
+            font-size: 1.4rem;
+            font-family: 'Itim', cursive;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(255,94,120,0.4);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-heart::before { content: '💌 '; }
+        .btn-heart::after { content: ' 💌'; }
+
+        .btn-heart:hover {
+            transform: translateY(-3px) scale(1.07);
+            box-shadow: 0 15px 40px rgba(255,94,120,0.5);
+        }
+
+        /* ===== CONFETTI ===== */
+        .confetti {
+            position: fixed;
+            top: -10px;
+            animation: confetti-fall linear forwards;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-10px) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
+        }
+
+        /* ===== MODAL ===== */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(8px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal {
+            background: linear-gradient(135deg, #fff5f9, #fef0f5);
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            box-shadow: 0 20px 60px rgba(214,51,132,0.3);
+            animation: modalPop 0.4s ease;
+            text-align: center;
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal .close-btn {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #c2185b;
+            transition: all 0.2s;
+            z-index: 10;
+        }
+
+        .modal .close-btn:hover {
+            transform: scale(1.3) rotate(90deg);
+        }
+
+        .modal h2 {
+            font-family: 'Mali', cursive;
+            color: #d63384;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+
+        .modal h2::before { content: '💝 '; }
+        .modal h2::after { content: ' 💝'; }
+
+        .modal .letter {
+            font-size: 1.15rem;
+            color: #8b0a50;
+            line-height: 2;
+            text-align: center;
+            white-space: pre-line;
+        }
+
+        .letter-reveal {
+            opacity: 0;
+            transform: translateY(10px);
+        }
+
+        .letter-reveal.show {
+            opacity: 1;
+            transform: translateY(0);
+            transition: all 0.5s ease;
+        }
+
+        /* ===== CLOSE WEBSITE BUTTON ===== */
+        .close-site-container {
+            text-align: center;
+            padding: 20px 20px 50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .btn-close-site {
+            background: linear-gradient(135deg, #a8a8a8, #888);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-family: 'Itim', cursive;
+            border-radius: 40px;
+            cursor: pointer;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+        }
+
+        .btn-close-site:hover {
+            background: linear-gradient(135deg, #ff4d6d, #d63384);
+            box-shadow: 0 8px 25px rgba(255,77,109,0.4);
+            transform: translateY(-2px);
+        }
+
+        /* ===== MUSIC NOTE ANIMATION บนปุ่ม ===== */
+        .music-note-float {
+            position: fixed;
+            pointer-events: none;
+            font-size: 22px;
+            animation: noteFloat 2s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes noteFloat {
+            0% { opacity: 1; transform: translateY(0) scale(1); }
+            100% { opacity: 0; transform: translateY(-80px) scale(1.5); }
+        }
+
+        /* ===== หัวใจระเบิดเมื่อกดปุ่ม ===== */
+        .heart-burst {
+            position: fixed;
+            font-size: 30px;
+            animation: burst 1s ease-out forwards;
+            pointer-events: none;
+            z-index: 100;
+        }
+
+        @keyframes burst {
+            0% { opacity: 1; transform: scale(0) translate(0, 0); }
+            50% { opacity: 1; }
+            100% { opacity: 0; transform: scale(1) translate(var(--tx), var(--ty)); }
+        }
+
+        /* Response */
+        @media (max-width: 768px) {
+            .landing h1 { font-size: 2rem; }
+            .photo-frame img { width: 200px; height: 260px; }
+            .photo-frame.center img { width: 240px; height: 300px; }
+            .modal { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio -->
+    <audio id="bgMusic" loop>
+        <source src="music.mp3" type="audio/mpeg">
+        <source src="music.ogg" type="audio/ogg">
+        <source src="music.wav" type="audio/wav">
+    </audio>
+
+    <!-- ===== LANDING ===== -->
+    <div class="landing" id="landing">
+        <div class="cake-icon">🎂</div>
+        <h1>Happy Birthday My Love! 🎉</h1>
+        <p class="subtitle">~ สุขสันต์วันเกิดนะครับ คนสวย ~</p>
+        <p class="subtitle" style="font-size:1rem; margin-bottom:30px;">ขอให้วันเกิดปีนี้เต็มไปด้วยความสุข มีแต่สิ่งดี ๆ เข้ามาในชีวิตนะ 🎁💕</p>
+        <button class="btn-music" id="btnMusic" onclick="toggleMusic()">เล่นเพลง</button>
+    </div>
+
+    <!-- ===== GALLERY ===== -->
+    <div class="gallery-section">
+        <h2 class="gallery-title">รูปของเรา ♡</h2>
+        <div class="gallery">
+            <div class="photo-frame">
+                <img src="fan2.jpg" alt="เรา" onerror="this.src='https://placehold.co/280x350/ff6b9d/white?text=💖'">
+                <p>รูปของเรา 💖</p>
+            </div>
+            <div class="photo-frame center">
+                <img src="fan1.jpg" alt="เรา" onerror="this.src='https://placehold.co/320x400/d63384/white?text=🥰'">
+                <p>เค้าคนสวย 🥰</p>
+            </div>
+            <div class="photo-frame">
+                <img src="fan3.jpg" alt="เรา" onerror="this.src='https://placehold.co/280x350/ff85a2/white?text=🌷'">
+                <p>ที่รัก 🌷</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HEART MESSAGE ===== -->
+    <div class="heart-btn-container">
+        <button class="btn-heart" onclick="openLetter()">ความในใจ</button>
+    </div>
+
+    <!-- ===== CLOSE BUTTON ===== -->
+    <div class="close-site-container">
+        <button class="btn-close-site" onclick="closeSite()">ปิด ✕</button>
+    </div>
+
+    <!-- ===== MODAL ความในใจ ===== -->
+    <div class="modal-overlay" id="letterModal">
+        <div class="modal">
+            <button class="close-btn" onclick="closeLetter()">✕</button>
+            <h2>ความในใจ</h2>
+            <div class="letter" id="letterText"></div>
+        </div>
+    </div>
+
+    <script>
+        // ===== MUSIC =====
+        let isPlaying = false;
+        const music = document.getElementById('bgMusic');
+        const btnMusic = document.getElementById('btnMusic');
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                btnMusic.textContent = 'เล่นเพลง 🎵';
+                btnMusic.classList.remove('playing');
+            } else {
+                music.play().then(() => {
+                    btnMusic.textContent = 'หยุดเพลง ⏸';
+                    btnMusic.classList.add('playing');
+                }).catch(e => {
+                    console.log('Auto-play blocked, user needs to click first');
+                });
+            }
+            isPlaying = !isPlaying;
+        }
+
+        // ===== CONFETTI =====
+        function fireConfetti() {
+            const colors = ['#ff6b9d', '#ff85a2', '#ffd700', '#a855f7', '#38bdf8', '#fb923c', '#4ade80'];
+            const shapes = ['●', '■', '▲', '★', '♦', '🎂', '🎁', '🎀', '🧡'];
+            for (let i = 0; i < 80; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'confetti';
+                    el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.fontSize = (Math.random() * 20 + 10) + 'px';
+                    el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                    el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 4000);
+                }, i * 40);
+            }
+        }
+
+        // Fire confetti on load
+        window.addEventListener('load', () => {
+            setTimeout(fireConfetti, 500);
+        });
+
+        // ===== FLOATING HEARTS =====
+        function spawnFloatingHeart() {
+            const hearts = ['💖', '💗', '💕', '🧡', '💝', '🌸', '🌷', '✨', '🎀', '❤️‍🩹'];
+            const el = document.createElement('div');
+            el.className = 'floating-heart';
+            el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+            el.style.left = Math.random() * 100 + 'vw';
+            el.style.animationDuration = (Math.random() * 4 + 4) + 's';
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 8000);
+        }
+
+        setInterval(spawnFloatingHeart, 800);
+
+        // ===== SPARKLES ตอนโหลด =====
+        function spawnInitialSparkles() {
+            const sparkles = ['✨', '⭐', '🌟', '💫'];
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'sparkle';
+                    el.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                    el.style.left = Math.random() * 100 + 'vw';
+                    el.style.top = Math.random() * 100 + 'vh';
+                    el.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 3000);
+                }, i * 100);
+            }
+        }
+        spawnInitialSparkles();
+
+        // ===== LETTER MODAL =====
+        const message = `คิดว่าเค้าจะอวยพรหรอ ไม่อะ 😂
+
+แต่ขอให้บี๋อยู่กับเค้าและมีความสุขกับชีวิตให้มากๆ นพ รักนะครับ 💕`;
+
+        function openLetter() {
+            const modal = document.getElementById('letterModal');
+            modal.classList.add('active');
+            fireConfetti();
+
+            // Typewriter effect
+            const textEl = document.getElementById('letterText');
+            textEl.innerHTML = '';
+            const lines = message.split('\n');
+            lines.forEach((line, i) => {
+                const span = document.createElement('div');
+                span.className = 'letter-reveal';
+                span.textContent = line;
+                textEl.appendChild(span);
+                setTimeout(() => span.classList.add('show'), 400 + i * 300);
+            });
+
+            // Heart burst
+            heartBurst();
+        }
+
+        function closeLetter() {
+            document.getElementById('letterModal').classList.remove('active');
+        }
+
+        // Close on overlay click
+        document.getElementById('letterModal').addEventListener('click', function(e) {
+            if (e.target === this) closeLetter();
+        });
+
+        // ===== HEART BURST =====
+        function heartBurst() {
+            const hearts = ['💖', '💕', '💗', '🧡', '❤️', '🥰', '💝'];
+            for (let i = 0; i < 15; i++) {
+                const el = document.createElement('div');
+                el.className = 'heart-burst';
+                el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                const angle = (i / 15) * Math.PI * 2;
+                const dist = 100 + Math.random() * 50;
+                el.style.setProperty('--tx', Math.cos(angle) * dist + 'px');
+                el.style.setProperty('--ty', Math.sin(angle) * dist + 'px');
+                el.style.left = '50%';
+                el.style.top = '50%';
+                document.body.appendChild(el);
+                setTimeout(() => el.remove(), 1000);
+            }
+        }
+
+        // ===== MUSIC NOTE FLOAT effect เมื่อกด play =====
+        function musicNoteEffect(x, y) {
+            const notes = ['🎵', '🎶', '🎧', '♪', '♫'];
+            for (let i = 0; i < 5; i++) {
+                setTimeout(() => {
+                    const el = document.createElement('div');
+                    el.className = 'music-note-float';
+                    el.textContent = notes[Math.floor(Math.random() * notes.length)];
+                    el.style.left = (x + (Math.random() - 0.5) * 60) + 'px';
+                    el.style.top = y + 'px';
+                    document.body.appendChild(el);
+                    setTimeout(() => el.remove(), 2000);
+                }, i * 200);
+            }
+        }
+
+        // ปรับปุ่มเพลงให้มีเอฟเฟกต์
+        btnMusic.addEventListener('click', function(e) {
+            musicNoteEffect(e.clientX, e.clientY);
+        });
+
+        // ===== CLOSE WEBSITE =====
+        function closeSite() {
+            fireConfetti();
+            setTimeout(() => {
+                // ลองหลายวิธีเผื่อเบราว์เซอร์ต่างกัน
+                window.open('', '_self', '');
+                window.close();
+                // ถ้า window.close() ไม่ได้ ให้แสดงหน้าลาก่อน
+                document.body.innerHTML = `
+                    <div style="
+                        min-height:100vh;
+                        display:flex;
+                        flex-direction:column;
+                        align-items:center;
+                        justify-content:center;
+                        background:linear-gradient(135deg,#ffeef8,#ffd6e7);
+                        font-family:'Itim',cursive;
+                        text-align:center;
+                        padding:20px;
+                    ">
+                        <div style="font-size:80px; margin-bottom:20px;">👋</div>
+                        <h1 style="color:#d63384; font-size:2rem;">แล้วเจอกันใหม่นะครับ ♥</h1>
+                        <p style="color:#c2185b; font-size:1.2rem; margin-top:10px;">ปิดแท็บนี้ได้เลย~</p>
+                        <p style="color:#ff6b9d; font-size:1rem; margin-top:30px;">รักนะครับ คนสวย 🥰💖</p>
+                    </div>
+                `;
+            }, 600);
+        }
+    </script>
+</body>
+</html>
